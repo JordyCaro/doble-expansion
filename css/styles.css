@@ -279,19 +279,20 @@ button {
   height: auto;
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 0 22px rgba(213, 181, 116, 0.28));
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 8px 28px rgba(213, 181, 116, 0.22));
   -webkit-mask-image: radial-gradient(
-    ellipse 78% 72% at 50% 48%,
-    #000 42%,
-    rgba(0, 0, 0, 0.92) 58%,
-    rgba(0, 0, 0, 0.45) 78%,
+    ellipse 72% 68% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.88) 52%,
+    rgba(0, 0, 0, 0.35) 74%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    ellipse 78% 72% at 50% 48%,
-    #000 42%,
-    rgba(0, 0, 0, 0.92) 58%,
-    rgba(0, 0, 0, 0.45) 78%,
+    ellipse 72% 68% at 50% 46%,
+    #000 34%,
+    rgba(0, 0, 0, 0.88) 52%,
+    rgba(0, 0, 0, 0.35) 74%,
     transparent 100%
   );
 }
@@ -299,43 +300,45 @@ button {
 .logo-bloom::before {
   content: "";
   position: absolute;
-  inset: 18% 12%;
-  background: radial-gradient(circle, rgba(213, 181, 116, 0.22), transparent 70%);
-  filter: blur(18px);
+  inset: 10% 6%;
+  background: radial-gradient(circle, rgba(213, 181, 116, 0.28), transparent 68%);
+  filter: blur(22px);
   z-index: -1;
   pointer-events: none;
 }
 
 .logo-bloom--nav {
-  width: clamp(118px, 14vw, 168px);
+  width: clamp(140px, 16vw, 196px);
 }
 
 .logo-bloom--hero {
-  width: clamp(220px, 34vw, 420px);
+  width: clamp(260px, 38vw, 460px);
+  margin-left: -0.6rem;
 }
 
 .logo-bloom--hero img {
+  mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(
-    ellipse 82% 78% at 50% 46%,
-    #000 38%,
-    rgba(0, 0, 0, 0.95) 55%,
-    rgba(0, 0, 0, 0.5) 76%,
+    ellipse 76% 74% at 50% 44%,
+    #000 30%,
+    rgba(0, 0, 0, 0.9) 48%,
+    rgba(0, 0, 0, 0.4) 72%,
     transparent 100%
   );
   mask-image: radial-gradient(
-    ellipse 82% 78% at 50% 46%,
-    #000 38%,
-    rgba(0, 0, 0, 0.95) 55%,
-    rgba(0, 0, 0, 0.5) 76%,
+    ellipse 76% 74% at 50% 44%,
+    #000 30%,
+    rgba(0, 0, 0, 0.9) 48%,
+    rgba(0, 0, 0, 0.4) 72%,
     transparent 100%
   );
-  filter: drop-shadow(0 0 34px rgba(213, 181, 116, 0.38));
+  filter: drop-shadow(0 10px 40px rgba(213, 181, 116, 0.34));
 }
 
 .logo-bloom--hero::before {
-  inset: 12% 8%;
-  background: radial-gradient(circle, rgba(213, 181, 116, 0.32), transparent 72%);
-  filter: blur(28px);
+  inset: 6% 2%;
+  background: radial-gradient(circle, rgba(213, 181, 116, 0.38), transparent 70%);
+  filter: blur(34px);
 }
 
 .logo-bloom--offer {
