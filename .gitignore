@@ -1,0 +1,9 @@
+node_modules/
+assets/extracted/
+assets/pages/
+assets/pdf-text.txt
+assets/evento.pdf
+.DS_Store
+.vercel
+.env
+.env.*

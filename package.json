@@ -1,0 +1,12 @@
+{
+  "name": "doble-expansion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing La Doble Expansión 2027",
+  "scripts": {
+    "start": "serve . -p 5173"
+  },
+  "devDependencies": {
+    "serve": "^14.2.5"
+  }
+}
