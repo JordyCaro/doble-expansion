@@ -27,6 +27,8 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: none;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 html::-webkit-scrollbar {
@@ -41,7 +43,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -ms-overflow-style: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -209,6 +212,8 @@ button {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
+  width: 100%;
+  max-width: 100%;
   height: var(--nav-h);
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(18px);
@@ -330,7 +335,7 @@ button {
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: 1.15fr 0.85fr;
   overflow: hidden;
   background: var(--bg);
 }
@@ -350,7 +355,7 @@ button {
 
 .hero-media {
   position: absolute;
-  inset: 0 48% 0 0;
+  inset: 0 44% 0 0;
   z-index: 0;
   overflow: hidden;
 }
@@ -359,10 +364,11 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
-  transform: scale(1.06);
-  animation: ken 28s var(--ease) infinite alternate;
-  filter: contrast(1.08) saturate(0.95);
+  /* Pareja está a la derecha de la foto */
+  object-position: 88% 32%;
+  transform: scale(1.04);
+  animation: ken 32s var(--ease) infinite alternate;
+  filter: contrast(1.06) saturate(0.95);
 }
 
 .hero-media::before,
@@ -377,14 +383,14 @@ button {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    transparent 55%,
-    rgba(0, 0, 0, 0.45) 78%,
+    transparent 62%,
+    rgba(0, 0, 0, 0.35) 82%,
     var(--bg) 100%
   );
 }
 
 .hero-media::after {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 35%, rgba(0, 0, 0, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, transparent 40%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 .hero-brand {
@@ -465,10 +471,10 @@ button {
 
 @keyframes ken {
   from {
-    transform: scale(1.08) translate3d(0, 0, 0);
+    transform: scale(1.04) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.16) translate3d(-2%, -1.5%, 0);
+    transform: scale(1.1) translate3d(1.2%, -1%, 0);
   }
 }
 
@@ -1377,45 +1383,72 @@ button {
     position: absolute;
     inset: 0;
     height: auto;
-    order: 0;
+  }
+
+  .hero-media img {
+    object-position: 82% 28%;
+    animation: none;
+    transform: none;
   }
 
   .hero-media::before {
     background: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.55) 0%,
-      rgba(0, 0, 0, 0.35) 35%,
-      rgba(0, 0, 0, 0.72) 70%,
-      rgba(0, 0, 0, 0.92) 100%
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.28) 28%,
+      rgba(0, 0, 0, 0.45) 52%,
+      rgba(0, 0, 0, 0.88) 100%
     );
   }
 
   .hero-media::after {
-    background: radial-gradient(ellipse at 30% 40%, transparent 0%, rgba(0, 0, 0, 0.35) 100%);
+    background: none;
   }
 
   .hero-copy {
     grid-column: 1;
-    padding: calc(var(--nav-h) + 1.5rem) 1.25rem 7.5rem;
+    padding: calc(var(--nav-h) + 1.25rem) 1.25rem 1.25rem;
     max-width: none;
     margin-left: 0;
     justify-content: flex-end;
+    min-height: calc(100svh - 11.5rem);
+    box-sizing: border-box;
   }
 
   .hero-brand {
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
   }
 
   .logo-bloom--hero {
-    width: min(220px, 62vw);
+    width: min(168px, 48vw);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 12vw, 3.8rem);
+  }
+
+  .hero .lead {
+    margin: 0.85rem 0 1.15rem;
+    max-width: 28rem;
   }
 
   .hero-rail {
+    position: relative;
+    display: grid;
     grid-template-columns: 1fr 1fr;
+    background: rgba(0, 0, 0, 0.92);
+  }
+
+  .hero-rail div {
+    padding: 0.8rem 1rem;
   }
 
   .hero-rail div:nth-child(2) {
     border-right: 0;
+  }
+
+  .hero-rail div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
   }
 
   .attention-layout,
@@ -1472,61 +1505,115 @@ button {
 
   .menu-toggle {
     display: grid;
+    flex-shrink: 0;
   }
 
   .nav-links.is-open {
     display: flex;
-    position: absolute;
+    position: fixed;
     top: var(--nav-h);
     left: 0;
     right: 0;
+    width: 100%;
+    max-width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 0.4rem 1.25rem 1.25rem;
-    background: rgba(7, 7, 8, 0.97);
+    background: rgba(0, 0, 0, 0.97);
     border-bottom: 1px solid var(--line);
+    z-index: 60;
+    overflow-x: hidden;
   }
 
   .nav-links.is-open a {
     padding: 0.95rem 0;
     border-bottom: 1px solid rgba(213, 181, 116, 0.12);
+    width: 100%;
   }
 
   .logo-bloom--nav {
-    width: 96px;
+    width: 92px;
+  }
+
+  .container {
+    width: min(100% - 1.5rem, var(--container));
+  }
+
+  .marquee {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 640px) {
   :root {
-    --nav-h: 70px;
+    --nav-h: 64px;
+  }
+
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-copy {
+    min-height: 0;
+    flex: 1;
+    justify-content: flex-end;
+    padding: calc(var(--nav-h) + 1rem) 1.1rem 1rem;
+  }
+
+  .hero-brand {
+    margin-bottom: 0.7rem;
+  }
+
+  .logo-bloom--hero {
+    width: min(150px, 46vw);
+  }
+
+  .hero-date {
+    margin-bottom: 0.55rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.55rem, 13vw, 3.3rem);
+  }
+
+  .hero h1 .title {
+    max-width: none;
+    font-size: 0.46em;
+  }
+
+  .hero .lead {
+    font-size: 0.98rem;
+    margin: 0.7rem 0 1rem;
+  }
+
+  .hero .btn-ghost {
+    display: none;
+  }
+
+  .hero-rail {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-rail span {
+    font-size: 0.58rem;
+  }
+
+  .hero-rail strong {
+    font-size: 0.86rem;
   }
 
   .pillars,
   .offer-facts,
-  .mentor-stats,
-  .hero-rail {
+  .mentor-stats {
     grid-template-columns: 1fr;
-  }
-
-  .hero-rail div,
-  .hero-rail div:nth-child(2) {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hero-rail div:last-child {
-    border-bottom: 0;
   }
 
   .btn,
   .btn-group {
     width: 100%;
-  }
-
-  .hero h1 .title {
-    max-width: none;
   }
 
   .outcome-list li {
