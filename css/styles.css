@@ -43,7 +43,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
-  overflow-x: clip;
+  overflow-x: hidden;
   max-width: 100%;
   -ms-overflow-style: none;
   -webkit-font-smoothing: antialiased;
@@ -935,6 +935,7 @@ button {
 .mentor {
   padding: 0;
   background: var(--bg-2);
+  overflow: hidden;
 }
 
 .mentor-grid {
@@ -1388,8 +1389,7 @@ button {
   .hero-media img {
     object-position: 70% 28%;
     animation: none;
-    transform: scale(1.12);
-    transform-origin: 70% 30%;
+    transform: none;
   }
 
   .hero-media::before {
@@ -1619,6 +1619,10 @@ button {
 
   .outcome-list li {
     min-height: 0;
+  }
+
+  .orb {
+    display: none;
   }
 }
 
