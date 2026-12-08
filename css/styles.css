@@ -1,7 +1,7 @@
 :root {
-  --bg: #070708;
-  --bg-2: #0e0f11;
-  --bg-3: #151618;
+  --bg: #000000;
+  --bg-2: #0a0a0a;
+  --bg-3: #121212;
   --ink: #f6f1e7;
   --muted: #9d9688;
   --gold: #d5b574;
@@ -210,14 +210,14 @@ button {
   inset: 0 0 auto;
   z-index: 50;
   height: var(--nav-h);
-  background: rgba(7, 7, 8, 0.55);
+  background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(7, 7, 8, 0.88);
+  background: rgba(0, 0, 0, 0.9);
   border-bottom-color: var(--line);
 }
 
@@ -253,15 +253,14 @@ button {
   height: auto;
   display: block;
   object-fit: contain;
-  mix-blend-mode: screen;
 }
 
 .logo-bloom--nav {
-  width: clamp(88px, 10vw, 118px);
+  width: clamp(92px, 10vw, 120px);
 }
 
 .logo-bloom--hero {
-  width: clamp(170px, 22vw, 260px);
+  width: clamp(190px, 24vw, 300px);
 }
 
 .logo-bloom--offer {
@@ -329,7 +328,7 @@ button {
 /* Hero */
 .hero {
   position: relative;
-  min-height: 72svh;
+  min-height: 100svh;
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   overflow: hidden;
@@ -343,7 +342,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: calc(var(--nav-h) + 1.4rem) clamp(1.5rem, 4vw, 4.5rem) 5.5rem;
+  padding: calc(var(--nav-h) + 2rem) clamp(1.5rem, 4vw, 4.5rem) 6.5rem;
   max-width: 640px;
   margin-left: auto;
   width: 100%;
@@ -377,27 +376,27 @@ button {
 .hero-media::before {
   background: linear-gradient(
     90deg,
-    rgba(7, 7, 8, 0.2) 0%,
-    transparent 28%,
-    rgba(7, 7, 8, 0.35) 62%,
+    transparent 0%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.45) 78%,
     var(--bg) 100%
   );
 }
 
 .hero-media::after {
-  background: linear-gradient(180deg, rgba(7, 7, 8, 0.25) 0%, transparent 30%, rgba(7, 7, 8, 0.7) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, transparent 35%, rgba(0, 0, 0, 0.55) 100%);
 }
 
 .hero-brand {
-  margin: 0 0 0.85rem;
+  margin: 0 0 1.1rem;
 }
 
 .hero-date {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+  font-size: clamp(3.2rem, 7.5vw, 6rem);
   margin: 0 0 0.15rem;
 }
 
@@ -421,14 +420,9 @@ button {
 }
 
 .hero .lead {
-  margin: 0.85rem 0 1.15rem;
+  margin: 1.15rem 0 1.5rem;
   color: rgba(246, 241, 231, 0.82);
-  font-size: clamp(0.98rem, 1.7vw, 1.12rem);
-}
-
-.hero .btn {
-  min-height: 46px;
-  padding: 0.7rem 1.15rem;
+  font-size: clamp(1.02rem, 1.8vw, 1.2rem);
 }
 
 .hero-rail {
@@ -440,12 +434,12 @@ button {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border-top: 1px solid var(--line);
-  background: rgba(7, 7, 8, 0.72);
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(16px);
 }
 
 .hero-rail div {
-  padding: 0.7rem 1.1rem;
+  padding: 0.9rem 1.2rem;
   border-right: 1px solid var(--line);
 }
 
@@ -1376,25 +1370,44 @@ button {
 @media (max-width: 1080px) {
   .hero {
     grid-template-columns: 1fr;
-    min-height: auto;
+    min-height: 100svh;
   }
 
   .hero-media {
-    position: relative;
-    inset: auto;
-    height: 38svh;
-    order: -1;
+    position: absolute;
+    inset: 0;
+    height: auto;
+    order: 0;
   }
 
   .hero-media::before {
-    background: linear-gradient(180deg, rgba(7, 7, 8, 0.15), rgba(7, 7, 8, 0.92));
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.35) 35%,
+      rgba(0, 0, 0, 0.72) 70%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+  }
+
+  .hero-media::after {
+    background: radial-gradient(ellipse at 30% 40%, transparent 0%, rgba(0, 0, 0, 0.35) 100%);
   }
 
   .hero-copy {
     grid-column: 1;
-    padding: 1.4rem 1.25rem 6.5rem;
+    padding: calc(var(--nav-h) + 1.5rem) 1.25rem 7.5rem;
     max-width: none;
     margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .hero-brand {
+    margin-bottom: 1rem;
+  }
+
+  .logo-bloom--hero {
+    width: min(220px, 62vw);
   }
 
   .hero-rail {
