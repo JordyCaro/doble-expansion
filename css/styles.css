@@ -14,8 +14,8 @@
   --nav-h: 72px;
   --container: 1180px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: "Cinzel", "Times New Roman", serif;
-  --font-body: "Outfit", system-ui, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
 }
 
 *,
